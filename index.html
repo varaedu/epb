@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>EPB Input - Orsini</title>
+<title>EPB Input Form</title>
 
 <style>
     body {
-        background-color: #0f1a2b; /* Azul militar oscuro */
+        background-color: #0f1a2b;
         font-family: Arial, sans-serif;
         color: #e5e5e5;
         margin: 0;
@@ -14,7 +14,7 @@
     }
 
     h1, h2 {
-        color: #9bb4d1; /* Azul Air Force */
+        color: #9bb4d1;
         border-left: 5px solid #3a4f6a;
         padding-left: 10px;
         font-weight: 600;
@@ -78,139 +78,165 @@
         padding-bottom: 20px;
         border-bottom: 1px solid #2f3f55;
     }
+
+    .hidden-field {
+        display: none;
+    }
 </style>
 </head>
 
 <body>
 
-<h1>EPB Input – Orsini</h1>
+<h1>EPB Input Form</h1>
+
+<p style="max-width:800px; margin:auto; margin-bottom:25px; color:#c7d3e0;">
+Your answers will help create the best possible EPB for you.  
+Please provide as much information as you can.  
+All performance statements will be written in the correct format according to AFI 36‑2406.
+</p>
 
 <form action="https://formsubmit.co/vrojas@upsdoral.com" method="POST">
 
-<!-- EXECUTING THE MISSION -->
+<input type="hidden" name="_next" value="https://varaedu.github.io/epb/success.html">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="timestamp" id="timestamp">
+<input type="hidden" name="form_id" value="EPB_Form_001">
+
+<div class="hidden-field">
+    <label>Do not fill this field</label>
+    <input type="text" name="_honey">
+</div>
+
+<script>
+    document.getElementById("timestamp").value = new Date().toLocaleString();
+</script>
+
+<div class="section">
+<h2>General Information</h2>
+
+<label>Full Name:</label>
+<input type="text" name="full_name" placeholder="Enter your full name">
+</div>
+
 <div class="section">
 <h2>Executing the Mission</h2>
 
-<label>¿Cumpliste todas tus tareas sin retrasos?</label>
-<input type="radio" name="tareas_sin_retrasos" value="Sí"> Sí
-<input type="radio" name="tareas_sin_retrasos" value="No"> No
-<textarea name="tareas_sin_retrasos_detalle" placeholder="(Opcional) Agrega una frase corta"></textarea>
+<label>Did you complete all your primary tasks without delays?</label>
+<input type="radio" name="tasks_no_delay" value="Yes"> Yes
+<input type="radio" name="tasks_no_delay" value="No"> No
+<textarea name="tasks_no_delay_detail" placeholder="(Optional) Add a short explanation"></textarea>
 
-<label>¿Tomaste iniciativa en alguna tarea?</label>
-<input type="radio" name="iniciativa" value="Sí"> Sí
-<input type="radio" name="iniciativa" value="No"> No
-<textarea name="iniciativa_detalle" placeholder="(Opcional) ¿Cuál?"></textarea>
+<label>Did you take initiative on any task?</label>
+<input type="radio" name="initiative" value="Yes"> Yes
+<input type="radio" name="initiative" value="No"> No
+<textarea name="initiative_detail" placeholder="(Optional) Which task?"></textarea>
 
-<label>¿Tuviste que adaptarte a cambios repentinos?</label>
-<input type="radio" name="adaptacion" value="Sí"> Sí
-<input type="radio" name="adaptacion" value="No"> No
-<textarea name="adaptacion_detalle" placeholder="(Opcional) ¿Qué cambio?"></textarea>
+<label>Did you have to adapt to sudden mission changes?</label>
+<input type="radio" name="adaptation" value="Yes"> Yes
+<input type="radio" name="adaptation" value="No"> No
+<textarea name="adaptation_detail" placeholder="(Optional) What changed?"></textarea>
 
-<label>¿Ayudaste a otros Airmen en tareas técnicas?</label>
-<input type="radio" name="ayuda_airmen" value="Sí"> Sí
-<input type="radio" name="ayuda_airmen" value="No"> No
-<textarea name="ayuda_airmen_detalle" placeholder="(Opcional) ¿A quién?"></textarea>
+<label>Did you train or assist other Airmen with technical tasks?</label>
+<input type="radio" name="assist_airmen" value="Yes"> Yes
+<input type="radio" name="assist_airmen" value="No"> No
+<textarea name="assist_airmen_detail" placeholder="(Optional) Who did you help?"></textarea>
 
-<label>¿Participaste en proyectos adicionales?</label>
-<input type="radio" name="proyectos_extra" value="Sí"> Sí
-<input type="radio" name="proyectos_extra" value="No"> No
-<textarea name="proyectos_extra_detalle" placeholder="(Opcional) ¿Cuál?"></textarea>
+<label>Did you participate in any additional projects outside your normal duties?</label>
+<input type="radio" name="extra_projects" value="Yes"> Yes
+<input type="radio" name="extra_projects" value="No"> No
+<textarea name="extra_projects_detail" placeholder="(Optional) Which project?"></textarea>
 
-<label>¿Cuántas tareas o proyectos completaste?</label>
-<input type="text" name="tareas_completadas">
+<label>How many tasks or projects did you complete this period?</label>
+<input type="text" name="tasks_completed">
 
-<label>¿Cuántas personas apoyaste directamente?</label>
-<input type="text" name="personas_apoyadas">
+<label>How many people did you directly support?</label>
+<input type="text" name="people_supported">
 
-<label>Logro más importante relacionado con la misión:</label>
-<textarea name="logro_mision"></textarea>
+<label>What was your most important mission-related accomplishment?</label>
+<textarea name="mission_accomplishment"></textarea>
 </div>
 
-<!-- LEADING PEOPLE -->
 <div class="section">
 <h2>Leading People</h2>
 
-<label>¿Lideraste o supervisaste a alguien?</label>
-<input type="radio" name="liderazgo" value="Sí"> Sí
-<input type="radio" name="liderazgo" value="No"> No
-<textarea name="liderazgo_detalle" placeholder="(Opcional) ¿A cuántos?"></textarea>
+<label>Did you lead or supervise anyone?</label>
+<input type="radio" name="lead_supervise" value="Yes"> Yes
+<input type="radio" name="lead_supervise" value="No"> No
+<textarea name="lead_supervise_detail" placeholder="(Optional) How many?"></textarea>
 
-<label>¿Ayudaste a integrar o entrenar a Airmen nuevos?</label>
-<input type="radio" name="entrenar_nuevos" value="Sí"> Sí
-<input type="radio" name="entrenar_nuevos" value="No"> No
-<textarea name="entrenar_nuevos_detalle" placeholder="(Opcional) ¿A quién?"></textarea>
+<label>Did you help integrate or train new Airmen?</label>
+<input type="radio" name="train_new" value="Yes"> Yes
+<input type="radio" name="train_new" value="No"> No
+<textarea name="train_new_detail" placeholder="(Optional) Who?"></textarea>
 
-<label>¿Resolviste algún conflicto?</label>
-<input type="radio" name="conflictos" value="Sí"> Sí
-<input type="radio" name="conflictos" value="No"> No
-<textarea name="conflictos_detalle" placeholder="(Opcional) Ejemplo breve"></textarea>
+<label>Did you resolve any conflicts or issues within the team?</label>
+<input type="radio" name="conflict_resolution" value="Yes"> Yes
+<input type="radio" name="conflict_resolution" value="No"> No
+<textarea name="conflict_resolution_detail" placeholder="(Optional) Brief example"></textarea>
 
-<label>¿Participaste en actividades de moral?</label>
-<input type="radio" name="moral" value="Sí"> Sí
-<input type="radio" name="moral" value="No"> No
-<textarea name="moral_detalle" placeholder="(Opcional) ¿Cuál?"></textarea>
+<label>Did you participate in morale or team-building activities?</label>
+<input type="radio" name="morale" value="Yes"> Yes
+<input type="radio" name="morale" value="No"> No
+<textarea name="morale_detail" placeholder="(Optional) Which activity?"></textarea>
 
-<label>¿Comunicabas información importante al equipo?</label>
-<input type="radio" name="comunicacion" value="Sí"> Sí
-<input type="radio" name="comunicacion" value="No"> No
-<textarea name="comunicacion_detalle" placeholder="(Opcional) ¿Qué tipo?"></textarea>
+<label>Did you communicate important information to the team?</label>
+<input type="radio" name="communication" value="Yes"> Yes
+<input type="radio" name="communication" value="No"> No
+<textarea name="communication_detail" placeholder="(Optional) What type of information?"></textarea>
 
-<label>Ejemplo donde ayudaste al equipo:</label>
-<textarea name="ejemplo_equipo"></textarea>
+<label>Provide one example where you helped someone or improved teamwork:</label>
+<textarea name="teamwork_example"></textarea>
 </div>
 
-<!-- MANAGING RESOURCES -->
 <div class="section">
 <h2>Managing Resources</h2>
 
-<label>¿Manejaste equipo o inventario?</label>
-<input type="radio" name="manejo_equipo" value="Sí"> Sí
-<input type="radio" name="manejo_equipo" value="No"> No
-<textarea name="manejo_equipo_detalle" placeholder="(Opcional) ¿Qué tipo?"></textarea>
+<label>Did you handle equipment, inventory, or resources?</label>
+<input type="radio" name="handled_equipment" value="Yes"> Yes
+<input type="radio" name="handled_equipment" value="No"> No
+<textarea name="handled_equipment_detail" placeholder="(Optional) What type?"></textarea>
 
-<label>¿Tuviste cero discrepancias?</label>
-<input type="radio" name="discrepancias" value="Sí"> Sí
-<input type="radio" name="discrepancias" value="No"> No
+<label>Did you have zero losses or discrepancies?</label>
+<input type="radio" name="no_discrepancies" value="Yes"> Yes
+<input type="radio" name="no_discrepancies" value="No"> No
 
-<label>¿Mejoraste algún proceso relacionado con recursos?</label>
-<input type="radio" name="mejoras_recursos" value="Sí"> Sí
-<input type="radio" name="mejoras_recursos" value="No"> No
-<textarea name="mejoras_recursos_detalle" placeholder="(Opcional) ¿Cuál?"></textarea>
+<label>Did you improve any resource-related process?</label>
+<input type="radio" name="resource_improvement" value="Yes"> Yes
+<input type="radio" name="resource_improvement" value="No"> No
+<textarea name="resource_improvement_detail" placeholder="(Optional) Which process?"></textarea>
 
-<label>Valor aproximado del equipo manejado:</label>
-<input type="text" name="valor_equipo">
+<label>Approximate value of equipment/resources you handled:</label>
+<input type="text" name="equipment_value">
 
-<label>Ejemplo de administración efectiva de recursos:</label>
-<textarea name="ejemplo_recursos"></textarea>
+<label>Provide one example of effective resource management:</label>
+<textarea name="resource_example"></textarea>
 </div>
 
-<!-- IMPROVING THE UNIT -->
 <div class="section">
 <h2>Improving the Unit</h2>
 
-<label>¿Propusiste alguna mejora?</label>
-<input type="radio" name="propuestas" value="Sí"> Sí
-<input type="radio" name="propuestas" value="No"> No
-<textarea name="propuestas_detalle" placeholder="(Opcional) ¿Cuál?"></textarea>
+<label>Did you propose any improvements?</label>
+<input type="radio" name="proposed_improvements" value="Yes"> Yes
+<input type="radio" name="proposed_improvements" value="No"> No
+<textarea name="proposed_improvements_detail" placeholder="(Optional) What did you propose?"></textarea>
 
-<label>¿Resolviste algún problema del equipo?</label>
-<input type="radio" name="resolver_problemas" value="Sí"> Sí
-<input type="radio" name="resolver_problemas" value="No"> No
-<textarea name="resolver_problemas_detalle" placeholder="(Opcional) Ejemplo breve"></textarea>
+<label>Did you solve any problems affecting the team?</label>
+<input type="radio" name="problem_solving" value="Yes"> Yes
+<input type="radio" name="problem_solving" value="No"> No
+<textarea name="problem_solving_detail" placeholder="(Optional) Brief example"></textarea>
 
-<label>¿Participaste en iniciativas de mejora continua?</label>
-<input type="radio" name="mejora_continua" value="Sí"> Sí
-<input type="radio" name="mejora_continua" value="No"> No
-<textarea name="mejora_continua_detalle" placeholder="(Opcional) ¿Cuál?"></textarea>
+<label>Did you participate in innovation or continuous improvement efforts?</label>
+<input type="radio" name="innovation" value="Yes"> Yes
+<input type="radio" name="innovation" value="No"> No
+<textarea name="innovation_detail" placeholder="(Optional) Which effort?"></textarea>
 
-<label>¿Cuántas personas se beneficiaron?</label>
-<input type="text" name="beneficiados">
+<label>How many people benefited from your improvements?</label>
+<input type="text" name="beneficiaries">
 
-<label>Describe una mejora que implementaste:</label>
-<textarea name="mejora_implementada"></textarea>
+<label>Describe one improvement you implemented and its impact:</label>
+<textarea name="improvement_impact"></textarea>
 </div>
 
-<!-- FITNESS -->
 <div class="section">
 <h2>Fitness</h2>
 
@@ -218,7 +244,7 @@
 <input type="text" name="pfa_score">
 </div>
 
-<button type="submit">Enviar</button>
+<button type="submit">Submit</button>
 
 </form>
 
